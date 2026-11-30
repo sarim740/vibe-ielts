@@ -1,10 +1,50 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ShieldCheck, Phone, Mail, MapPin, Globe, CheckCircle2 } from "lucide-react";
 
 export function Footer() {
   return (
     <footer className="bg-navy-950 text-slate-300 pt-16 pb-12 border-t border-slate-800 text-xs">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Brand Header with Logo */}
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-8 mb-10 border-b border-slate-800 gap-4">
+          <Link href="/" className="flex items-center gap-3">
+            <div className="relative h-11 w-11 shrink-0 rounded-xl overflow-hidden bg-white p-1 flex items-center justify-center">
+              <Image
+                src="/images/vibe_ielts.png"
+                alt="Vibe IELTS UAE"
+                width={44}
+                height={44}
+                className="w-full h-full object-contain"
+              />
+            </div>
+            <div>
+              <div className="flex items-center gap-1.5">
+                <span className="text-xl font-extrabold text-white tracking-tight">
+                  VIBE <span className="text-sky-400">IELTS</span>
+                </span>
+                <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-sky-950 text-sky-400 border border-sky-800 uppercase">
+                  UAE
+                </span>
+              </div>
+              <p className="text-[11px] text-slate-400 mt-0.5">
+                Powered by Vibe Training · Online 1-on-1 IELTS Preparation Across All 7 Emirates
+              </p>
+            </div>
+          </Link>
+          <div className="flex items-center gap-3">
+            <span className="text-xs text-slate-400">Need Guidance?</span>
+            <a
+              href="https://wa.me/971563044749"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs transition-colors"
+            >
+              WhatsApp: +971 56 304 4749
+            </a>
+          </div>
+        </div>
+
         {/* Main Columns Grid */}
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 mb-12">
           {/* Col 1: Courses */}

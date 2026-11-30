@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ChevronDown, Menu, X, Phone, Globe, BookOpen, Calculator, Award, ShieldCheck, CheckCircle2 } from "lucide-react";
 import { ExamBookingModal } from "@/components/booking/ExamBookingModal";
 
@@ -42,21 +43,28 @@ export function Header() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-20">
             {/* Logo */}
-            <Link href="/" className="flex items-center gap-3 group">
-              <div className="w-10 h-10 rounded-xl bg-navy-900 text-white flex items-center justify-center font-extrabold text-lg tracking-tighter shadow-sm group-hover:bg-sky-600 transition-colors">
-                VI
+            <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group min-w-0 lg:shrink-0">
+              <div className="relative h-10 w-10 sm:h-12 sm:w-12 shrink-0 rounded-xl overflow-hidden bg-white border border-slate-200 p-1 flex items-center justify-center shadow-sm group-hover:border-sky-400 transition">
+                <Image
+                  src="/images/vibe_ielts.png"
+                  alt="Vibe IELTS UAE - Online 1-on-1 IELTS Coaching"
+                  width={48}
+                  height={48}
+                  className="w-full h-full object-contain"
+                  priority
+                />
               </div>
-              <div>
-                <div className="flex items-center gap-1.5">
-                  <span className="text-xl font-extrabold text-navy-900 tracking-tight">
+              <div className="flex flex-col min-w-0">
+                <div className="flex items-center gap-1 sm:gap-1.5 min-w-0">
+                  <span className="text-lg sm:text-xl font-extrabold text-navy-900 tracking-tight leading-none">
                     VIBE <span className="text-sky-600">IELTS</span>
                   </span>
-                  <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200">
+                  <span className="text-[9px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200 tracking-wide uppercase">
                     UAE
                   </span>
                 </div>
-                <p className="text-[10px] text-slate-500 font-medium -mt-0.5">
-                  Powered by Vibe Training · Online 1-on-1 Coaching
+                <p className="text-[9px] sm:text-[11px] text-slate-500 font-medium mt-0.5 tracking-tight truncate">
+                  Online IELTS Test Booking &amp; Coaching
                 </p>
               </div>
             </Link>
